@@ -39,3 +39,13 @@ class PersonRepository:
     def __len__(self):
         """Returns the total number of stored persons."""
         return len(self.__persons)
+
+    def delete(self, cnp):
+        if not cnp in self.__persons:
+            raise ValueError("Person not found.")
+        del self.__persons[cnp]
+
+    def modify(self,cnp,name):
+        if not cnp in self.__persons:
+            raise ValueError("Person not found.")
+        self.__persons[cnp].set_name(name)

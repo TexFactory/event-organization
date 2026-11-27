@@ -30,3 +30,29 @@ class PersonController:
         :return: list of Person instances
         """
         return self.__repo.get_all()
+    def find_person(self,cnp):
+        """
+        returns a person by their cnp
+        :param cnp: 13-digit CNP string
+        :return: a person instance with the specific cnp
+        """
+        return self.__repo.find(cnp)
+
+    def modify(self,cnp,name):
+        """
+        modfies and exisitng person name
+        :param cnp: the cnp
+        :param name: the name
+
+        """
+        updated_person=Person(cnp,name)
+        self.__validator.validate(updated_person)
+        self.__repo.modify(cnp,name)
+
+    def delete(self,cnp):
+        """
+        deletes an existing person
+        :param cnp: the cnp
+
+        """
+        self.__repo.delete(cnp)

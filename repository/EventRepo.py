@@ -39,3 +39,15 @@ class EventRepository:
     def __len__(self):
         """Returns the total number of stored events."""
         return len(self.__events)
+
+    def delete(self, event_id):
+        if not event_id in self.__events:
+            raise ValueError("Event not found.")
+        del self.__events[event_id]
+
+    def modify(self,event_id,date,time,description):
+        if not event_id in self.__events:
+            raise ValueError("Event not found.")
+        self.__events[event_id].set_date(date)
+        self.__events[event_id].set_time(time)
+        self.__events[event_id].set_description(description)

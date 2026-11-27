@@ -32,3 +32,30 @@ class EventController:
         :return: list of Event instances
         """
         return self.__repo.get_all()
+    def find_event(self,event_id):
+        """
+        return an event by the specific id
+        :param event_id: the id of th event
+        :return: an event entity with the specific id
+        """
+        return self.__repo.find(event_id)
+
+    def modify(self,event_id,date,time,description):
+        """
+        modifies an existing event in the repo
+        :param event_id: the event id
+        :param date: the date
+        :param time: the time
+        :param descrpiton: the descrption
+
+        """
+        updated_event = Event(event_id, date, time, description)
+        self.__validator.validate(updated_event)
+        self.__repo.modify(event_id,date,time,description)
+
+    def delete(self,event_id):
+        """
+        deletes and existing event
+        :param event_id: the event id
+        """
+        self.__repo.delete(event_id)

@@ -3,28 +3,44 @@ from repository.PersonRepo import PersonRepository
 from repository.EventRepo import EventRepository
 
 
-def test_person_repository():
+# --- Person Repository Tests ---
+
+def test_person_repo_initial_state():
     repo = PersonRepository()
     assert len(repo) == 0
     assert repo.get_all() == []
 
+
+def test_person_repo_add_and_get_all():
+    repo = PersonRepository()
     p1 = Person("1234567890123", "Ana")
     p2 = Person("9876543210987", "Mihai")
 
     repo.add(p1)
     repo.add(p2)
     assert len(repo) == 2
-    assert repo.find("1234567890123") == p1
     assert repo.get_all() == [p1, p2]
 
-    # Duplicate CNP raises ValueError
+
+def test_person_repo_find_existing():
+    repo = PersonRepository()
+    p1 = Person("1234567890123", "Ana")
+    repo.add(p1)
+    assert repo.find("1234567890123") == p1
+
+
+def test_person_repo_add_duplicate_cnp():
+    repo = PersonRepository()
+    repo.add(Person("1234567890123", "Ana"))
     try:
         repo.add(Person("1234567890123", "Duplicate"))
         assert False
     except ValueError as err:
         assert "already exists" in str(err)
 
-    # Missing CNP in find raises ValueError
+
+def test_person_repo_find_missing():
+    repo = PersonRepository()
     try:
         repo.find("0000000000000")
         assert False
@@ -32,28 +48,44 @@ def test_person_repository():
         assert "not found" in str(err)
 
 
-def test_event_repository():
+# --- Event Repository Tests ---
+
+def test_event_repo_initial_state():
     repo = EventRepository()
     assert len(repo) == 0
     assert repo.get_all() == []
 
+
+def test_event_repo_add_and_get_all():
+    repo = EventRepository()
     e1 = Event(1, "2026-11-20", "18:00", "Meetup")
     e2 = Event(2, "2026-11-21", "19:00", "Workshop")
 
     repo.add(e1)
     repo.add(e2)
     assert len(repo) == 2
-    assert repo.find(1) == e1
     assert repo.get_all() == [e1, e2]
 
-    # Duplicate ID raises ValueError
+
+def test_event_repo_find_existing():
+    repo = EventRepository()
+    e1 = Event(1, "2026-11-20", "18:00", "Meetup")
+    repo.add(e1)
+    assert repo.find(1) == e1
+
+
+def test_event_repo_add_duplicate_id():
+    repo = EventRepository()
+    repo.add(Event(1, "2026-11-20", "18:00", "Meetup"))
     try:
         repo.add(Event(1, "2026-12-01", "10:00", "Duplicate"))
         assert False
     except ValueError as err:
         assert "already exists" in str(err)
 
-    # Missing ID in find raises ValueError
+
+def test_event_repo_find_missing():
+    repo = EventRepository()
     try:
         repo.find(99)
         assert False
@@ -62,5 +94,14 @@ def test_event_repository():
 
 
 def run_repository_tests():
-    test_person_repository()
-    test_event_repository()
+    test_person_repo_initial_state()
+    test_person_repo_add_and_get_all()
+    test_person_repo_find_existing()
+    test_person_repo_add_duplicate_cnp()
+    test_person_repo_find_missing()
+
+    test_event_repo_initial_state()
+    test_event_repo_add_and_get_all()
+    test_event_repo_find_existing()
+    test_event_repo_add_duplicate_id()
+    test_event_repo_find_missing()

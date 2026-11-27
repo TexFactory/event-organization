@@ -38,3 +38,34 @@ class EventValidator:
             errors.append("Event description cannot be empty.")
         if errors:
             raise ValueError("\n".join(errors))
+
+class RegistarationValidator:
+    def validate(self, registration):
+        """
+        Validates a Registration's CNP and event ID format.
+        :param registration: Registration instance to validate
+        :raises ValueError: if CNP or event ID format is invalid
+        """
+
+        class RegistrationValidator:
+            """Validates Registration entity fields."""
+
+            def validate(self, registration):
+                errors = []
+                cnp = registration.get_cnp()
+                event_id = registration.get_event_id()
+                reg_date = registration.get_registration_date()
+
+                if not isinstance(cnp, str) or len(cnp) != 13 or not cnp.isdigit():
+                    errors.append("CNP must be a 13-digit string.")
+
+                if not isinstance(event_id, int) or isinstance(event_id, bool) or event_id <= 0:
+                    errors.append("Event ID must be a positive integer.")
+
+                try:
+                    datetime.strptime(reg_date, "%Y-%m-%d")
+                except (ValueError, TypeError):
+                    errors.append("Registration date must be a valid date in YYYY-MM-DD format.")
+
+                if errors:
+                    raise ValueError("\n".join(errors))

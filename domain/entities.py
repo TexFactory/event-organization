@@ -58,3 +58,27 @@ class Event:
 
     def __str__(self):
         return f"ID: {self.__event_id} | {self.__date} {self.__time} | {self.__description}"
+
+
+class Registration:
+    def __init__(self,cnp,event_id,registration_date):
+        self.__cnp=cnp
+        self.__event_id=event_id
+        self.__registration_date=registration_date
+
+    def get_cnp(self):
+        return self.__cnp
+
+    def get_event_id(self):
+        return self.__event_id
+
+    def get_registration_date(self):
+        return self.__registration_date
+
+    def __eq__(self, other):
+        if not isinstance(other, Registration):
+            return False
+        return self.__cnp == other.__cnp and self.__event_id == other.__event_id
+
+    def __str__(self):
+        return f"CNP: {self.__cnp} -> Event ID: {self.__event_id} (Registered on: {self.__registration_date})"
