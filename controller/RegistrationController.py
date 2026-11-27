@@ -17,7 +17,7 @@ class RegistrationController:
         self.__repo = registration_repo
         self.__validator = registration_validator
 
-    def (self, cnp, event_id, registration_date):
+    def add_registration(self, cnp, event_id, registration_date):
         """
         Validates and registers an existing person for an existing event on a given date.
         :param cnp: 13-digit CNP string
@@ -38,3 +38,12 @@ class RegistrationController:
         :return: list of Registration instances
         """
         return self.__repo.get_all()
+
+    def delete_registration(self, cnp, event_id):
+        """
+        Deletes an existing registration for a person and an event.
+        :param cnp: 13-digit CNP string
+        :param event_id: positive integer event ID
+        :raises ValueError: if the registration does not exist
+        """
+        self.__repo.delete(cnp, event_id)

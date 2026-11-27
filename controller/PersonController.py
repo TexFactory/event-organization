@@ -4,7 +4,7 @@ from domain.entities import Person
 class PersonController:
     """Coordinates business operations and validation for Person entities."""
 
-    def __init__(self, person_repo, person_validator):
+    def __init__(self, person_repo, person_validator,reg_repo):
         """
         Initializes PersonController with a repository and a validator.
         :param person_repo: PersonRepository instance
@@ -12,6 +12,7 @@ class PersonController:
         """
         self.__repo = person_repo
         self.__validator = person_validator
+        self.__reg_repo = reg_repo
 
     def add_person(self, cnp, name):
         """
@@ -56,3 +57,4 @@ class PersonController:
 
         """
         self.__repo.delete(cnp)
+        self.__reg_repo.delete_by_cnp(cnp)

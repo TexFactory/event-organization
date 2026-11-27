@@ -1,5 +1,5 @@
-from domain.entities import Person, Event
-from domain.validator import PersonValidator, EventValidator
+from domain.entities import Person, Event, Registration
+from domain.validator import PersonValidator, EventValidator, RegistrationValidator
 
 
 # --- Person Entity Tests ---
@@ -54,6 +54,24 @@ def test_event_equality():
     assert e1 == e2
     assert e1 != e3
     assert e1 != 1
+
+
+# --- Registration Entity Tests ---
+
+def test_registration_creation_and_getters():
+    r1 = Registration("1234567890123", 1, "2026-11-27")
+    assert r1.get_cnp() == "1234567890123"
+    assert r1.get_event_id() == 1
+    assert r1.get_registration_date() == "2026-11-27"
+
+
+def test_registration_equality():
+    r1 = Registration("1234567890123", 1, "2026-11-27")
+    r2 = Registration("1234567890123", 1, "2026-12-01")
+    r3 = Registration("1234567890123", 2, "2026-11-27")
+    assert r1 == r2
+    assert r1 != r3
+    assert r1 != ("1234567890123", 1)
 
 
 # --- Person Validator Tests ---
@@ -143,6 +161,40 @@ def test_event_validator_blank_description():
         assert "empty" in str(err)
 
 
+# --- Registration Validator Tests ---
+
+def test_registration_validator_valid():
+    validator = RegistrationValidator()
+    validator.validate(Registration("1234567890123", 1, "2026-11-27"))
+
+
+def test_registration_validator_invalid_cnp():
+    validator = RegistrationValidator()
+    try:
+        validator.validate(Registration("123", 1, "2026-11-27"))
+        assert False
+    except ValueError as err:
+        assert "13 digits" in str(err)
+
+
+def test_registration_validator_invalid_event_id():
+    validator = RegistrationValidator()
+    try:
+        validator.validate(Registration("1234567890123", 0, "2026-11-27"))
+        assert False
+    except ValueError as err:
+        assert "positive integer" in str(err)
+
+
+def test_registration_validator_invalid_date():
+    validator = RegistrationValidator()
+    try:
+        validator.validate(Registration("1234567890123", 1, "2026-99-99"))
+        assert False
+    except ValueError as err:
+        assert "YYYY-MM-DD" in str(err)
+
+
 def run_domain_tests():
     test_person_creation_and_getters()
     test_person_setters()
@@ -151,6 +203,9 @@ def run_domain_tests():
     test_event_creation_and_getters()
     test_event_setters()
     test_event_equality()
+
+    test_registration_creation_and_getters()
+    test_registration_equality()
 
     test_person_validator_valid()
     test_person_validator_invalid_cnp_length()
@@ -163,3 +218,8 @@ def run_domain_tests():
     test_event_validator_invalid_date()
     test_event_validator_invalid_time()
     test_event_validator_blank_description()
+
+    test_registration_validator_valid()
+    test_registration_validator_invalid_cnp()
+    test_registration_validator_invalid_event_id()
+    test_registration_validator_invalid_date()

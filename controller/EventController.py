@@ -4,7 +4,7 @@ from domain.entities import Event
 class EventController:
     """Coordinates business operations and validation for Event entities."""
 
-    def __init__(self, event_repo, event_validator):
+    def __init__(self, event_repo, event_validator,reg_repo):
         """
         Initializes EventController with a repository and a validator.
         :param event_repo: EventRepository instance
@@ -12,6 +12,7 @@ class EventController:
         """
         self.__repo = event_repo
         self.__validator = event_validator
+        self.__reg_repo = reg_repo
 
     def add_event(self, event_id, date, time, description):
         """
@@ -59,3 +60,4 @@ class EventController:
         :param event_id: the event id
         """
         self.__repo.delete(event_id)
+        self.__reg_repo.delete_by_event_id(event_id)

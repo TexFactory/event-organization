@@ -99,6 +99,12 @@ class ConsoleUI:
         for reg in registrations:
             print(reg)
 
+    def _ui_delete_registration(self):
+        cnp = input("Enter CNP (13 digits): ").strip()
+        event_id = int(input("Enter event ID (positive integer): ").strip())
+        self.__registration_controller.delete_registration(cnp, event_id)
+        print("Registration deleted")
+
     def run(self):
         while True:
             self._print_menu()
@@ -128,6 +134,8 @@ class ConsoleUI:
                     self._ui_register_person_to_event()
                 elif choice == "12":
                     self._ui_show_registrations()
+                elif choice== "13":
+                    self._ui_delete_registration()
                 elif choice == "0":
                     print("Goodbye!")
                     break

@@ -39,7 +39,7 @@ class EventValidator:
         if errors:
             raise ValueError("\n".join(errors))
 
-class RegistarationValidator:
+class RegistrationValidator:
     def validate(self, registration):
         """
         Validates a Registration's CNP and event ID format.
