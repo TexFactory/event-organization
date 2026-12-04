@@ -65,6 +65,17 @@ class RegistrationRepo:
         return len(self.__registrations)
 
 
+    def find_by_cnp(self, cnp):
+        """Finds all registrations belonging to the given CNP."""
+        keys_to_return = [key[1] for key in self.__registrations if key[0] == cnp]
+        return keys_to_return
+
+    def find_by_event_id(self, event_id):
+        """Finds all registrations belonging to the given event_id."""
+        keys_to_return = [key[0] for key in self.__registrations if key[1] == event_id]
+        return keys_to_return
+
+
 class RegistrationFile(RegistrationRepo):
     def __init__(self, filename):
         super().__init__()
@@ -109,3 +120,4 @@ class RegistrationFile(RegistrationRepo):
     def delete_by_event_id(self, event_id):
         super().delete_by_event_id(event_id)
         self.__save_to_file()
+

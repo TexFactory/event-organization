@@ -51,3 +51,6 @@ class EventRepository:
         self.__events[event_id].set_date(date)
         self.__events[event_id].set_time(time)
         self.__events[event_id].set_description(description)
+
+    def __iter__(self):
+        return iter(self.__events.values())

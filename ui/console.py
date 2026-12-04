@@ -21,6 +21,10 @@ class ConsoleUI:
         print("10. Modify event")
         print("11. Register person for event")
         print("12. Show all registrations")
+        print("13. Delete registration")
+        print("14. List events for person")
+        print("15. Top 3 persons participating in the most events")
+        print("16. Top 20% events by persons")
         print("0. Exit")
 
     def _ui_add_person(self):
@@ -105,6 +109,34 @@ class ConsoleUI:
         self.__registration_controller.delete_registration(cnp, event_id)
         print("Registration deleted")
 
+    def _ui_list_events_for_person(self):
+        method=input("List event:\n 1.alphabethical\n 2.by date \n :")
+        cnp = input("Enter CNP (13 digits): ").strip()
+        if method=="1":
+            sorted_events=self.__registration_controller.list_events_alphabetically(cnp)
+            for event in sorted_events:
+                print(event)
+        if method=="2":
+            sorted_events = self.__registration_controller.list_events_by_date(cnp)
+            for event in sorted_events:
+                print(event)
+
+    def top_3(self):
+        people=self.__registration_controller.top_3_persons()
+        if not people:
+            print("No persons found.")
+            return
+        for person,count in people:
+            print(f"{person} | count= {count}")
+
+    def top_20(self):
+        events=self.__registration_controller.top_20_events()
+        if not events:
+            print('No events found')
+            return
+        for descrption,count in events:
+            print(f"descrption: {descrption}| count: {count}")
+
     def run(self):
         while True:
             self._print_menu()
@@ -136,6 +168,12 @@ class ConsoleUI:
                     self._ui_show_registrations()
                 elif choice== "13":
                     self._ui_delete_registration()
+                elif choice== "14":
+                    self._ui_list_events_for_person()
+                elif choice== "15":
+                    self.top_3()
+                elif choice=="16":
+                    self.top_20()
                 elif choice == "0":
                     print("Goodbye!")
                     break

@@ -20,7 +20,7 @@ def main():
 
     person_validator = PersonValidator()
     event_validator = EventValidator()
-    reg_validator=RegistrationValidator()
+    reg_validator=RegistrationValidator ()
 
     person_controller = PersonController(person_repo, person_validator, reg_repo)
     event_controller = EventController(event_repo, event_validator, reg_repo)

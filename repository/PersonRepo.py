@@ -49,3 +49,6 @@ class PersonRepository:
         if not cnp in self.__persons:
             raise ValueError("Person not found.")
         self.__persons[cnp].set_name(name)
+
+    def __iter__(self):
+        return iter(self.__persons.values())
